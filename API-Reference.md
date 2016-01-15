@@ -1,22 +1,22 @@
 ### Maio Class
-[+ startWithMediaId:delegate:](#startwithmediaiddelegate)  
-[+ setAdTestMode:](#setadtestmode)  
-[+ setDelegate:](#setdelegate)  
-[+ canShow](#canshow)  
-[+ canShowAtZoneId:](#canshowatzoneid)  
-[+ show](#show)  
-[+ showAtZoneId:](#showatzoneid)  
+[+ startWithMediaId:delegate:](#-startwithmediaiddelegate)  
+[+ setAdTestMode:](#-setadtestmode)  
+[+ setDelegate:](#-setdelegate)  
+[+ canShow](#-canshow)  
+[+ canShowAtZoneId:](#-canshowatzoneid)  
+[+ show](#-show)  
+[+ showAtZoneId:](#-showatzoneid)  
 
 ### MaioDelegate Protocol
-[- maioDidInitialize](#maiodidinitialize)  
-[- maioDidChangeCanShow:newValue:](#maiodidchangecanshownewvalue)  
-[- maioWillStartAd:](#maiowillstartad)  
-[- maioDidFinishAd:playtime:skipped:rewardParam:](#maiodidfinishadplaytimeskippedrewardparam)  
-[- maioDidClickAd:](#maiodidclickad)  
-[- maioDidCloseAd:](#maiodidclosead)  
-[- maioDidFail:reason:](#maiodidfailreason)  
+[- maioDidInitialize](#--maiodidinitialize)  
+[- maioDidChangeCanShow:newValue:](#--maiodidchangecanshownewvalue)  
+[- maioWillStartAd:](#--maiowillstartad)  
+[- maioDidFinishAd:playtime:skipped:rewardParam:](#--maiodidfinishadplaytimeskippedrewardparam)  
+[- maioDidClickAd:](#--maiodidclickad)  
+[- maioDidCloseAd:](#--maiodidclosead)  
+[- maioDidFail:reason:](#--maiodidfailreason)  
 
-### [MaioFailReason Enum](#maiofailreason-enum)
+### [MaioFailReason Enum](#maiofailreason-enum-1)
 
 
 ## Maio Class
