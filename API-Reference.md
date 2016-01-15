@@ -1,39 +1,42 @@
-# maio SDK API リファレンス
 ### Maio Class
-[+ startWithMediaId:mediaId delegate:delegate](#startWithMediaIdmediaId-delegatedelegate)  
-[+ setAdTestMode:adTestMode](#setAdTestModeadTestMode)  
-[+ setDelegate:delegate](#setDelegatedelegate)  
+[+ startWithMediaId:delegate:](#startWithMediaIddelegate)  
+[+ setAdTestMode:](#setAdTestMode)  
+[+ setDelegate:](#setDelegate)  
 [+ canShow](#canShow)  
-[+ canShowAtZoneId:zoneId](#canShowAtZoneIdzoneId)  
+[+ canShowAtZoneId:](#canShowAtZoneId)  
 [+ show](#show)  
-[+ showAtZoneId:zoneId](#showAtZoneIdzoneId)  
+[+ showAtZoneId:](#showAtZoneId)  
 
 ### MaioDelegate Protocol
 [- maioDidInitialize](#maioDidInitialize)  
-[- maioDidChangeCanShow:zoneId newValue:newValue](#maioDidChangeCanShowzoneId-newValuenewValue)  
-[- maioWillStartAd:zoneId](#maioWillStartAdzoneId)  
-[- maioDidFinishAd:zoneId playtime:playtime skipped:skipped rewardParam:rewardParam](#maioDidFinishAdzoneId-playtimeplaytime-skippedskipped-rewardParamrewardParam)  
-[- maioDidClickAd:zoneId](#maioDidClickAdzoneId)  
-[- maioDidCloseAd:zoneId](#maioDidCloseAdzoneId)  
-[- maioDidFail:zoneId reason:reason](#maioDidFailzoneId-reasonreason)  
+[- maioDidChangeCanShow:newValue:](#maioDidChangeCanShownewValue)  
+[- maioWillStartAd:](#maioWillStartAd)  
+[- maioDidFinishAd:playtime:skipped:rewardParam:](#maioDidFinishAdplaytimeskippedrewardParam)  
+[- maioDidClickAd:](#maioDidClickAd)  
+[- maioDidCloseAd:](#maioDidCloseAd)  
+[- maioDidFail:reason:](#maioDidFailreason)  
 
 ### [MaioFailReason Enum](#MaioFailReason-Enum)
 
 
 ## Maio Class
 
-#### + (void)startWithMediaId:(NSString *)mediaId delegate:(id<MaioDelegate>)delegate
+#### + startWithMediaId:delegate:
 SDK のセットアップを開始します。
-##### パラメータ
-* mediaId
+##### Declaration
+```objc
++ (void)startWithMediaId:(NSString *)mediaId delegate:(id<MaioDelegate>)delegate
+```
+##### Parameters
+* *mediaId*
 
   管理画面にて発行されるアプリ識別子
-* delegate
+* *delegate*
 
   SDK からの通知を受け取るデリゲート。通知を受け取る必要がない場合は nil を渡します。
 
-##### 使用例
-```objective-c
+##### Example
+```objc
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     // 広告の配信テスト設定を行います。
     [Maio setAdTestMode:YES];
@@ -45,17 +48,21 @@ SDK のセットアップを開始します。
 }
 ```
 
-===
-#### + (void)setAdTestMode:(BOOL)adTestMode
+***
+#### + setAdTestMode:
 広告の配信テストを行うかどうかを設定します。
-##### パラメータ
-* adTestMode
+##### Declaration
+```objc
++ (void)setAdTestMode:(BOOL)adTestMode
+```
+##### Parameters
+* *adTestMode*
 
   広告のテスト配信を行う場合には YES、それ以外なら NO。  
   アプリ開発中は YES にし、ストアに提出する際には NO にして下さい（既定値は NO）。
 
-##### 使用例
-```objective-c
+##### Example
+```objc
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     // 広告の配信テスト設定を行います。
     [Maio setAdTestMode:YES];
@@ -67,19 +74,28 @@ SDK のセットアップを開始します。
 }
 ```
 
-===
-#### + (void)setDelegate:(id<MaioDelegate>)delegate
+***
+#### + setDelegate:
 maio SDK からの通知を受け取るデリゲートをセットします。
-##### パラメータ
-* delegate
+##### Declaration
+```objc
++ (void)setDelegate:(id<MaioDelegate>)delegate
+```
+##### Parameters
+* *delegate*
+
   maio SDK から通知を受け取るデリゲート
 
-===
-#### + (BOOL)canShow
+***
+#### + canShow
 既定のゾーンの広告表示準備が整っていれば YES、そうでなければ NO を返します。
+##### Declaration
+```objc
++ (BOOL)canShow
+```
 
-##### 使用例
-```objective-c
+##### Example
+```objc
 - (IBAction)onOpenAd:(id)sender {
     // 動画広告を表示
     if ([Maio canShow]) {
@@ -88,15 +104,20 @@ maio SDK からの通知を受け取るデリゲートをセットします。
 }
 ```
 
-===
-#### + (BOOL)canShowAtZoneId:(NSString *)zoneId
+***
+#### + canShowAtZoneId:
 指定したゾーンの広告表示準備が整っていれば YES、そうでなければ NO を返します。
-##### パラメータ
-* zoneId
+##### Declaration
+```objc
++ (BOOL)canShowAtZoneId:(NSString *)zoneId
+```
+##### Parameters
+* *zoneId*
+
   広告の表示準備が整っているか確認したいゾーンの識別子
 
-##### 使用例
-```objective-c
+##### Example
+```objc
 - (IBAction)onOpenAd:(id)sender {
     // 動画広告を表示
     if ([Maio canShowAtZoneId:ZONE_ID]) {
@@ -105,12 +126,15 @@ maio SDK からの通知を受け取るデリゲートをセットします。
 }
 ```
 
-===
-#### + (void)show
+***
+#### + show
 既定のゾーンの広告を表示します。
-
-##### 使用例
-```objective-c
+##### Declaration
+```objc
++ (void)show
+```
+##### Example
+```objc
 - (IBAction)onOpenAd:(id)sender {
     // 動画広告を表示
     if ([Maio canShow]) {
@@ -119,15 +143,20 @@ maio SDK からの通知を受け取るデリゲートをセットします。
 }
 ```
 
-===
-#### + (void)showAtZoneId:(NSString *)zoneId
+***
+#### + showAtZoneId:
 指定したゾーンの広告を表示します。
-##### パラメータ
-* zoneId
+##### Declaration
+```objc
++ (void)showAtZoneId:(NSString *)zoneId
+```
+##### Parameters
+* *zoneId*
+
   広告を表示したいゾーンの識別子
 
-##### 使用例
-```objective-c
+##### Example
+```objc
 - (IBAction)onOpenAd:(id)sender {
     // 動画広告を表示
     if ([Maio canShowAtZoneId:ZONE_ID]) {
@@ -138,22 +167,28 @@ maio SDK からの通知を受け取るデリゲートをセットします。
 
 ## MaioDelegate Protocol
 
-#### - (void)maioDidInitialize
+#### - maioDidInitialize
 全てのゾーンの広告表示準備が完了したら呼ばれます。
+##### Declaration
+- (void)maioDidInitialize
 
-===
-#### - (void)maioDidChangeCanShow:(NSString *)zoneId newValue:(BOOL)newValue
+***
+#### - maioDidChangeCanShow:newValue:
 広告の配信可能状態が変更されたら呼ばれます。
-##### パラメータ
-* zoneId
+##### Declaration
+```objc
+- (void)maioDidChangeCanShow:(NSString *)zoneId newValue:(BOOL)newValue
+```
+##### Parameters
+* *zoneId*
 
   広告の配信可能状態が変更されたゾーンの識別子
 * newValue
 
   変更後のゾーンの状態。YES なら配信可能
 
-##### 使用例
-```objective-c
+##### Example
+```objc
 - (void)maioDidChangeCanShow:(NSString *)zoneId newValue:(BOOL)newValue {
     // 広告が表示可能ならトリガーを有効化
     if ([ZONE_ID isEqualToString:zoneId]) {
@@ -165,64 +200,84 @@ maio SDK からの通知を受け取るデリゲートをセットします。
 }
 ```
 
-===
-#### - (void)maioWillStartAd:(NSString *)zoneId
+***
+#### - maioWillStartAd:
 広告が再生される直前に呼ばれます。  
 最初の再生開始の直前にのみ呼ばれ、リプレイ再生の直前には呼ばれません。
-##### パラメータ
-* zoneId
+##### Declaration
+```objc
+- (void)maioWillStartAd:(NSString *)zoneId
+```
+##### Parameters
+* *zoneId*
 
   広告が表示されるゾーンの識別子
 
-===
-#### - (void)maioDidFinishAd:(NSString *)zoneId playtime:(NSInteger)playtime skipped:(BOOL)skipped rewardParam:(NSString *)rewardParam
+***
+#### - maioDidFinishAd:playtime:skipped:rewardParam:
 広告の再生が終了したら呼ばれます。  
 最初の再生終了時にのみ呼ばれ、リプレイ再生の終了時には呼ばれません。
-##### パラメータ
-* zoneId
+##### Declaration
+```objc
+- (void)maioDidFinishAd:(NSString *)zoneId playtime:(NSInteger)playtime skipped:(BOOL)skipped rewardParam:(NSString *)rewardParam
+```
+##### Parameters
+* *zoneId*
 
   広告を表示したゾーンの識別子
-* playtime
+* *playtime*
 
   動画の再生時間（秒）
-* skipped
+* *skipped*
 
   動画がスキップされていたら YES、それ以外なら NO
-* rewardParam
+* *rewardParam*
 
   ゾーンがリワード型に設定されている場合、予め管理画面にて設定してある任意の文字列パラメータが渡されます。それ以外の場合は nil
 
-### 使用例
-```objective-c
+##### Example
+```objc
 - (void)maioDidFinishAd:(NSString *)zoneId playtime:(NSInteger)playtime skipped:(BOOL)skipped rewardParam:(NSString *)rewardParam {
     // TODO: ユーザへのリワード付与処理
 }
 ```
 
-===
-#### - (void)maioDidClickAd:(NSString *)zoneId
+***
+#### - maioDidClickAd:
 広告がクリックされ、ストアや外部リンクへ遷移した時に呼ばれます。
-##### パラメータ
-* zoneId
+##### Declaration
+```objc
+- (void)maioDidClickAd:(NSString *)zoneId
+```
+##### Parameters
+* *zoneId*
 
   広告がクリックされたゾーンの識別子
 
-===
-#### - (void)maioDidCloseAd:(NSString *)zoneId
+***
+#### - maioDidCloseAd:
 広告が閉じられた際に呼ばれます。
-##### パラメータ
-* zoneId
+##### Declaration
+```objc
+- (void)maioDidCloseAd:(NSString *)zoneId
+```
+##### Parameters
+* *zoneId*
 
   広告が閉じられたゾーンの識別子
 
-===
-#### - (void)maioDidFail:(NSString *)zoneId reason:(MaioFailReason)reason
+***
+#### - maioDidFail:reason:
 SDK でエラーが生じた際に呼ばれます。
-##### パラメータ
-* zoneId
+##### Declaration
+```objc
+- (void)maioDidFail:(NSString *)zoneId reason:(MaioFailReason)reason
+```
+##### Parameters
+* *zoneId*
 
   エラーに関連するゾーンの識別子
-* reason
+* *reason*
 
   エラーの理由を示す列挙値
 
@@ -230,27 +285,27 @@ SDK でエラーが生じた際に呼ばれます。
 ## MaioFailReason Enum
 maio SDK のエラー種別（アプリ側への通知内容）
 
-* MaioFailReasonAdStockOut
+* *MaioFailReasonAdStockOut*
 
   広告在庫切れ
-* MaioFailReasonNetworkConnection
+* *MaioFailReasonNetworkConnection*
 
   ネットワーク接続エラー
-* MaioFailReasonNetworkClient
+* *MaioFailReasonNetworkClient*
 
   HTTP status 4xx クライアントエラー
-* MaioFailReasonNetworkServer
+* *MaioFailReasonNetworkServer*
 
   HTTP status 5xx サーバーエラー
-* MaioFailReasonSdk
+* *MaioFailReasonSdk*
 
   SDK エラー
-* MaioFailReasonDownloadCancelled
+* *MaioFailReasonDownloadCancelled*
 
   クリエイティブダウンロードのキャンセル
-* MaioFailReasonVideoPlayback
+* *MaioFailReasonVideoPlayback*
 
   動画再生エラー
-* MaioFailReasonUnknown
+* *MaioFailReasonUnknown*
 
   不明なエラー
