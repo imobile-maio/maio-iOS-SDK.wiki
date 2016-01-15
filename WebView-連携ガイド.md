@@ -52,7 +52,7 @@ MaioWithWebViewSample プロジェクトから`MaioWebViewBridge.h`と`MaioWebVi
 @end
 ```
 
-## maio SDK を呼び出したい HTML ファイル側のセットアップ
+## HTML ファイル側のセットアップ
 MaioWithWebViewSample の Resources ディレクトリから`maio-webview-bridge.js`ファイルをコピーし、マイプロジェクトの HTML ファイルのあるディレクトリに追加します。
 
 maio SDK を呼び出したい HTML ファイル側では、head タグ内で`maio-webview-bridge.js`をインポートし、続けて maio SDK のイベントデリゲートを必要に応じて記述します。
