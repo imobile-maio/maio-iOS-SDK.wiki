@@ -185,7 +185,7 @@ maio SDK からの通知を受け取るデリゲートをセットします。
 ```
 
 ***
-#### + startWithNonMediaId:delegate:
+#### + startWithNonDefaultMediaId:delegate:
 既定でない maio MediaId を使用して SDK のセットアップを開始します。  
 主にサードパーティライブラリによって組み込まれる際に使用されます。
 ##### Declaration
