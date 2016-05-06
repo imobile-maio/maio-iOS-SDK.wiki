@@ -21,13 +21,13 @@
 ### [MaioFailReason Enum](#maiofailreason-enum-1)
 
 ### MaioInstance Class
-[mediaId](#-mediaid)  
-[adTestMode](#-adtestmode)  
-[delegate](#-delegate)  
-[- canShow](#-canshow)  
-[- canShowAtZoneId:](#-canshowatzoneid)  
-[- show](#-show)  
-[- showAtZoneId:](#-showatzoneid)  
+[mediaId](#mediaid)  
+[adTestMode](#adtestmode)  
+[delegate](#delegate)  
+[- canShow](#--canshow)  
+[- canShowAtZoneId:](#--canshowatzoneid)  
+[- show](#--show)  
+[- showAtZoneId:](#--showatzoneid)  
 
 
 ## Maio Class
