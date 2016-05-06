@@ -21,8 +21,8 @@
 ### [MaioFailReason Enum](#maiofailreason-enum-1)
 
 ### MaioInstance Class
-[mediaId](#-mediaId)  
-[adTestMode](#-adTestMode)  
+[mediaId](#-mediaid)  
+[adTestMode](#-adtestmode)  
 [delegate](#-delegate)  
 [- canShow](#-canshow)  
 [- canShowAtZoneId:](#-canshowatzoneid)  
@@ -373,28 +373,28 @@ maio SDK からの通知を受け取るデリゲートを取得または設定�
 ```
 
 ***
-#### canShow
+#### - canShow
 ##### Declaration
 ```objc
 - (BOOL)canShow
 ```
 
 ***
-#### canShowAtZoneId:
+#### - canShowAtZoneId:
 ##### Declaration
 ```objc
 - (BOOL)canShowAtZoneId:(NSString *)zoneId
 ```
 
 ***
-#### show
+#### - show
 ##### Declaration
 ```objc
 - (void)show
 ```
 
 ***
-#### showAtZoneId
+#### - showAtZoneId
 ##### Declaration
 ```objc
 - (void)showAtZoneId:(NSString *)zoneId
