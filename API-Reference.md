@@ -1,4 +1,5 @@
 ### Maio Class
+[+ sdkVersion](#-sdkversion)  
 [+ startWithMediaId:delegate:](#-startwithmediaiddelegate)  
 [+ setAdTestMode:](#-setadtestmode)  
 [+ setDelegate:](#-setdelegate)  
@@ -6,6 +7,7 @@
 [+ canShowAtZoneId:](#-canshowatzoneid)  
 [+ show](#-show)  
 [+ showAtZoneId:](#-showatzoneid)  
+[+ startWithNonDefaultMediaId:delegate:](#-startwithnondefaultmediaiddelegate)  
 
 ### MaioDelegate Protocol
 [- maioDidInitialize](#--maiodidinitialize)  
@@ -18,9 +20,26 @@
 
 ### [MaioFailReason Enum](#maiofailreason-enum-1)
 
+### MaioInstance Class
+[mediaId](#-mediaId)  
+[adTestMode](#-adTestMode)  
+[delegate](#-delegate)  
+[- canShow](#-canshow)  
+[- canShowAtZoneId:](#-canshowatzoneid)  
+[- show](#-show)  
+[- showAtZoneId:](#-showatzoneid)  
+
 
 ## Maio Class
 
+#### + sdkVersion
+maio SDK のバージョンを返します。
+##### Declaration
+```objc
++ (NSString *)sdkVersion
+```
+
+***
 #### + startWithMediaId:delegate:
 SDK のセットアップを開始します。
 ##### Declaration
@@ -164,6 +183,23 @@ maio SDK からの通知を受け取るデリゲートをセットします。
     }
 }
 ```
+
+***
+#### + startWithNonMediaId:delegate:
+既定でない maio MediaId を使用して SDK のセットアップを開始します。  
+主にサードパーティライブラリによって組み込まれる際に使用されます。
+##### Declaration
+```objc
++ (MaioInstance *)startWithNonDefaultMediaId:(NSString *)mediaEid delegate:(id<MaioDelegate>)delegate
+```
+##### Parameters
+* *mediaId*
+
+  管理画面にて発行されるアプリ識別子
+* *delegate*
+
+  SDK からの通知を受け取るデリゲート。通知を受け取る必要がない場合は nil を渡します。
+
 
 ## MaioDelegate Protocol
 
@@ -309,3 +345,57 @@ maio SDK のエラー種別（アプリ側への通知内容）
 * *MaioFailReasonUnknown*
 
   不明なエラー
+
+
+## MaioInstance Class
+
+#### mediaId
+設定した maio MediaId を返します。
+##### Declaration
+```objc
+@property (nonatomic, readonly) NSString *mediaId
+```
+
+***
+#### adTestMode
+広告の配信テストを行うかどうかを取得または設定します。
+##### Declaration
+```objc
+@property (nonatomic) BOOL adTestMode
+```
+
+***
+#### delegate
+maio SDK からの通知を受け取るデリゲートを取得または設定します。
+##### Declaration
+```objc
+@property (nonatomic) id<MaioDelegate> delegate
+```
+
+***
+#### canShow
+##### Declaration
+```objc
+- (BOOL)canShow
+```
+
+***
+#### canShowAtZoneId:
+##### Declaration
+```objc
+- (BOOL)canShowAtZoneId:(NSString *)zoneId
+```
+
+***
+#### show
+##### Declaration
+```objc
+- (void)show
+```
+
+***
+#### showAtZoneId
+##### Declaration
+```objc
+- (void)showAtZoneId:(NSString *)zoneId
+```
