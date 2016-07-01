@@ -7,7 +7,11 @@
 [+ canShowAtZoneId:](#-canshowatzoneid)  
 [+ show](#-show)  
 [+ showAtZoneId:](#-showatzoneid)  
+Advanced  
 [+ startWithNonDefaultMediaId:delegate:](#-startwithnondefaultmediaiddelegate)  
+[+ showWithViewController:](#-showwithviewcontroller)  
+[+ showAtZoneId:vc:](#-showatzoneidvc)
+
 
 ### MaioDelegate Protocol
 [- maioDidInitialize](#--maiodidinitialize)  
@@ -21,6 +25,7 @@
 ### [MaioFailReason Enum](#maiofailreason-enum-1)
 
 ### MaioInstance Class
+Advanced  
 [mediaId](#mediaid)  
 [adTestMode](#adtestmode)  
 [delegate](#delegate)  
@@ -28,12 +33,17 @@
 [- canShowAtZoneId:](#--canshowatzoneid)  
 [- show](#--show)  
 [- showAtZoneId:](#--showatzoneid)  
+[- showWithViewController:](#--showwithviewcontroller)  
+[- showAtZoneId:vc:](#--showatzoneidvc)
 
 
 ## Maio Class
 
 #### + sdkVersion
 maio SDK のバージョンを返します。
+##### Version
+v1.0.7 以降
+
 ##### Declaration
 ```objc
 + (NSString *)sdkVersion
@@ -186,8 +196,11 @@ maio SDK からの通知を受け取るデリゲートをセットします。
 
 ***
 #### + startWithNonDefaultMediaId:delegate:
+**上級者向けメソッド**  
 既定でない maio MediaId を使用して SDK のセットアップを開始します。  
 主にサードパーティライブラリによって組み込まれる際に使用されます。
+##### Version
+v1.1.0 以降
 ##### Declaration
 ```objc
 + (MaioInstance *)startWithNonDefaultMediaId:(NSString *)mediaEid delegate:(id<MaioDelegate>)delegate
@@ -199,6 +212,41 @@ maio SDK からの通知を受け取るデリゲートをセットします。
 * *delegate*
 
   SDK からの通知を受け取るデリゲート。通知を受け取る必要がない場合は nil を渡します。
+
+
+***
+#### + showWithViewController:
+**上級者向けメソッド**  
+遷移元となる UIViewController を明示的に指定して、既定のゾーンの広告を表示します。
+##### Version
+v1.0.1 以降
+##### Declaration
+```objc
++ (void)showWithViewController:(UIViewController *)vc;
+```
+##### Parameters
+* *vc*
+
+  広告表示時に遷移元となる UIViewController インスタンス
+
+
+***
+#### + showAtZoneId:vc:
+**上級者向けメソッド**  
+遷移元となる UIViewController を明示的に指定して、指定したゾーンの広告を表示します。
+##### Version
+v1.0.1 以降
+##### Declaration
+```objc
++ (void)showAtZoneId:(NSString *)zoneEid vc:(UIViewController *)vc;
+```
+##### Parameters
+* *zoneId*
+
+  広告を表示したいゾーンの識別子
+* *vc*
+
+  広告表示時に遷移元となる UIViewController インスタンス
 
 
 ## MaioDelegate Protocol
@@ -348,6 +396,9 @@ maio SDK のエラー種別（アプリ側への通知内容）
 
 
 ## MaioInstance Class
+**上級者向けクラス**  
+#### Version
+v1.1.0 以降
 
 #### mediaId
 設定した maio MediaId を返します。
@@ -398,4 +449,18 @@ maio SDK からの通知を受け取るデリゲートを取得または設定�
 ##### Declaration
 ```objc
 - (void)showAtZoneId:(NSString *)zoneId
+```
+
+***
+#### - showWithViewController:
+##### Declaration
+```objc
+- (void)showWithViewController:(UIViewController *)vc;
+```
+
+***
+#### - showAtZoneId:vc:
+##### Declaration
+```objc
+- (void)showAtZoneId:(NSString *)zoneEid vc:(UIViewController *)vc;
 ```
