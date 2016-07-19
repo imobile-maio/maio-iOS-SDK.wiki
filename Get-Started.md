@@ -57,7 +57,7 @@
     ... 略 ...
     - (BOOL) application: (UIApplication *) application 
 didFinishLaunchingWithOptions: (NSDictionary *) launchOptions {
-      ViewController * viewController = (ViewController *) self.window.rootViewController;
+      ViewController *viewController = (ViewController *)self.window.rootViewController;
 
       // 広告の配信テスト設定を行います。アプリをリリースする際にはコメントアウトしてください。
       [Maio setAdTestMode: YES];
