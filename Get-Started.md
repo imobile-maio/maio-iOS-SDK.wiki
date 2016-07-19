@@ -1,5 +1,3 @@
-# Get Started
-
 ## 1. XcodeによるSDKの設定
 
 #### 1. Xcodeによるプロジェクトの作成
