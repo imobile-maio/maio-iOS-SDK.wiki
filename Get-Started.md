@@ -43,50 +43,14 @@
 4. ドラッグ＆ドロップした位置に、SDKが追加されます。  
 ![](https://github.com/imobile-maio/maio-iOS-SDK/blob/master/_4.png)
 
-## 2. 任意のアクション実行時に広告を表示する
+## 2. 広告の表示方法
 以下は、「1.XcodeによるSDKの設定」の手順が完了していることを前提とします。
-#### 1. 広告の表示方法
-  1. Maio.frameworkをインポート
+#### コードの実装例
 
   ```objective-c
-    #import <Maio/Maio.h>
-  ```
+  // AppDelegate.m
 
-  2. MaioSDKをセットアップ
-
-  ```objective-c
-  [Maio startWithMediaId: @"MAIO_MEDIA_ID" delegate: viewController];
-  ```
-
-  3. デリゲートの設定
-
-  ```objective-c
-    @interface ViewController : UIViewController <MaioDelegate>
-  ```
-
-  4. 広告を表示する
-
-  ```objective-c
-    if([Maio canShow]) {
-      [Maio show];
-    }
-  ```
-
-  5. 広告表示完了時に呼び出すデリゲートを設定
-
-  ```objective-c
-  - (void) maioDidFinishAd: (NSString *) zoneId playtime: (NSInteger) playtime 
-skipped: (BOOL) skipped rewardparam: (NSString *) rewardParam {
-
-  }
-  ```
-
-#### 2. コードの記述例
-
-1. AppDelegate.mに「Maio/Maio.h」をインポートし、「didFinishLaunchingWithOptions」にSDKの初期化処理を記述します。
-
-  ```objective-c
-    #import "AppDelegate.h"
+    // Maio.frameworkをインポート
     #import <Maio/Maio.h>
 
     ... 略 ...
@@ -97,160 +61,148 @@ skipped: (BOOL) skipped rewardparam: (NSString *) rewardParam {
       [Maio setAdTestMode: YES];
 
       // maio SDKのセットアップを開始します。
+      // MAIO_MEDIA_ID は、Maio管理画面より割り当てられたメディアIDに差し替えてください。
       [Maio startWithMediaId: @"MAIO_MEDIA_ID" delegate: viewController];
     }
   ```
-|項目|設定値|型|
-|:-:|:-:|:-:|
-|MAIO_MEDIA_ID|Maio管理画面より割り当てられたメディアID|NSString|
 
-2. ViewControllerにデリゲートを設定します。これによって、SDKからのイベント通知を取得することが可能になります。  
-  - ViewController.h
   ```objective-c
-  #import <Maio/Maio.h>
-  @interface ViewController : UIViewController <MaioDelegate>
-  ... 略 ...
-  @end
+  // viewController.h
+
+    // デリゲートの設定を行います。
+    // これによって、SDKからのイベント通知を取得することが可能になります。
+    @interface ViewController : UIViewController <MaioDelegate>
   ```
 
-3. 任意のアクション実行時に広告を表示する。
-（再生準備が整っていれば、動画広告が再生されます）  
-  - ViewController.m
   ```objective-c
-  - (IBAction) onOpenAd : (id) sender {
-    // 動画広告を表示
-    if([Maio canShow]) {
-      [Maio show];
+  // viewController.m
+
+    @implementation viewController
+
+    ... 略 ...
+
+    // ストーリーボード上のこのメソッドに紐付けられたボタンがタップされた際に呼び出されます。
+    - (IBAction) onOpenAd : (id) sender {
+      // canShowプロパティがYESの場合に、動画広告を表示します。
+      if([Maio canShow]) {
+        [Maio show];
+      }
     }
-  }
-  ```
 
-4. 動画再生が完了した際に呼ばれるデリゲートメソッドを記述する。
+    // 広告表示完了時に呼び出すデリゲートを設定します。これによって、SDKからのイベント通知を取得することが可能になります。
+    // 本メソッドは、ユーザが動画を見終わった直後に呼び出されます。  
+    // ”skipped”が”NO”であれば最後まで動画が再生された事を示しますので、  
+    // その際にユーザに報酬を付与する事が可能になります。  
+    - (void) maioDidFinishAd: (NSString *) zoneId playtime: (NSInteger) playtime skipped: (BOOL) skipped 
+    rewardParam: (NSString *) rewardParam {
 
-  maioDidFinishAdデリゲートメソッドは、ユーザが動画を見終わった直後に呼び出されます。  
-  ”skip”が”NO”であれば最後まで動画が再生された事を示しますので、  
-  その際にユーザに報酬を付与する事が可能になります。  
-  - ViewController.m
-  ```objective-c
-  @implementation ViewController
+    }
 
-  ... 略 ...
+    ... 略 ...
 
-  - (void) maioDidFinishAd: (NSString *) zoneId playtime: (NSInteger) playtime skipped: (BOOL) skipped
-rewardParam: (NSString *) rewardParam {
-    // 動画再生完了時の処理
-  }
+    @end
 
-  ... 略 ...
   ```
 
 ## 3. デリゲートで各種イベントを受け取る
 
 アプリにデリゲートを設定することで、SDKからのイベント通知を取得することが可能になります。  
-デリゲートの設定方法に関しては、「2.1 広告の表示方法」をご参照ください。
+デリゲートの設定方法に関しては、「2. コードの実装例」をご参照ください。
 
-1. 広告表示準備完了時に呼ばれるメソッド
-  - 全てのゾーン（広告スポット）の広告表示準備が完了したら呼ばれます。
+- 広告表示準備完了時に呼ばれるメソッド
 
   ```objective-c
+ /**
+   * 全てのゾーン（広告スポット）の広告表示準備が完了した際に呼ばれます。
+   */
 - (void) maioDidInitialize {
-   // 広告表示準備完了時の処理
+      // 広告表示準備完了時の処理
  }
   ```
 
-2. 広告配信可能状態の変更時に呼ばれるメソッド
-  - 広告の配信可能状態が変更されたら呼ばれます。
+- 広告配信可能状態の変更時に呼ばれるメソッド
 
   ```objective-c
+ /**
+   * 広告の配信可能状態が変更された際に呼ばれます。
+   *
+   * @param zoneId NSString 広告の配信可能状態が変更されたゾーンの識別子
+   * @param BOOL newValue 変更後のゾーンの状態 ※YESの場合配信可能
+   */
 - (void) maioDidChangeCanShow: (NSString *) zoneId newValue: (BOOL) newValue {
-     // 変更時の処理
+      // 変更時の処理
 }
   ```
 
-  |パラメータ|説明|型|
-  |:-:|:-:|:-:|
-  |zoneId|広告の配信可能状態が変更されたゾーンの識別子|NSString|
-  |newValue|変更後のゾーンの状態 ※YESの場合配信可能|BOOL|
-
-3. 動画広告再生直前に呼ばれるメソッド
-  - 動画が再生される直前に呼ばれます。  
-  ※最初の再生開始の直前にのみ呼びだされ、リプレイ再生の直前には呼ばれません。
+- 動画広告再生直前に呼ばれるメソッド
 
   ```objective-c
+ /**
+   * 動画が再生される直前に呼ばれます。  
+   * 最初の再生開始の直前にのみ呼びだされ、リプレイ再生の直前には呼ばれません。
+   *
+   * @param zoneId NSString 広告が表示されるゾーンの識別子
+   */
   - (void) maioWillStartAd: (NSString *) zoneId {
     // 再生直前に呼ばれる処理
   }
   ```
 
-  |パラメータ|説明|型|
-  |:-:|:-:|:-:|
-  |zoneID|広告が表示されるゾーンの識別子|NSString|
-
-4. 広告再生終了時に呼ばれるメソッド
-  - 広告の再生が終了したら呼ばれます。最初の再生終了時にのみ呼ばれ、リプレイ終了時には呼ばれません。
+- 広告再生終了時に呼ばれるメソッド
 
   ```objective-c
+ /**
+   * 広告の再生が終了したら呼ばれます。最初の再生終了時にのみ呼ばれ、リプレイ終了時には呼ばれません。
+   *
+   * @param zoneId NSString 広告を表示したゾーンの識別子
+   * @param playtime NSInteger 動画の再生時間（秒）
+   * @param skipped BOOL 動画がスキップされているかどうか。されていたらYES,それ以外ではNO
+   * @param rewardParam NSString ゾーン（広告枠）の広告タイプがリワード型に設定されている場合に、予め管理画面にて設定してある任意の文字列パラメータが渡されます。それ以外の場合はnilが渡されます。
+   */
   - (void) maioDidFinishAd: (NSString *) zoneId playtime: (NSInteger) playtime skipped: (BOOL) skipped 
 rewardParam: (NSString *) rewardParam {
-    // 再生終了時に呼ばれる処理
+      // 再生終了時に呼ばれる処理
   }
   ```
 
-  |パラメータ|説明|型|
-  |:--|:--|:--|
-  |zoneId|広告を表示したゾーンの識別子|NSString|
-  |playtime|動画の再生時間（秒）|NSInteger|
-  |skipped|動画がスキップされていたらYES,それ以外はNO|BOOL|
-  |rewardParam|ゾーン（広告枠）の広告タイプがリワード型に設定されている場合、予め管理画面にて設定してある任意の文字列パラメータが渡されます。それ以外の場合はnilが渡されます。|NSString|
-
-5. 広告がクリックされた際に呼ばれるメソッド
-  - 広告がクリックされ、AppStoreや外部リンクへ遷移した際に呼ばれます。
+- 広告がクリックされた際に呼ばれるメソッド
 
   ```objective-c
+ /**
+   * 広告がクリックされ、AppStoreや外部リンクへ遷移した際に呼ばれます。
+   *
+   * @param zoneId NSString 広告がクリックされたゾーンの識別子
+   */
   - (void) maioDidClickAd: (NSString *) zoneId {
     // 広告がクリックされた際に呼び出される処理
   }
   ```
 
-  |パラメータ|説明|型|
-  |:--|:--|:--|
-  |zoneId|広告がクリックされたゾーンの識別子|NSString|
-
-6. 広告が閉じられた際に呼ばれるメソッド
+- 広告が閉じられた際に呼ばれるメソッド
 
   ```objective-c
+ /**
+   *  広告が閉じられた際に呼び出されます。
+   *
+   * @param zoneId NSString 広告が閉じられたゾーンの識別子
+   */
   - (void) maioDidCloseAd: (NSString *) zoneId {
-    // 広告が閉じられた際の処理
   }
   ```
 
-  |パラメータ|説明|型|
-  |:--|:--|:--|
-  |zoneId|広告が閉じられたゾーンの識別子|NSString|
-
-7. エラー時に呼ばれるメソッド
+- エラー時に呼ばれるメソッド
 
   ```objective-c
+ /**
+   *  エラーが発生した際に呼び出されます。
+   *
+   *  @param zoneId NSString エラーに関連するゾーンの識別子
+   *  @param reason MaioFailReason エラーの理由を示す列挙値(https://github.com/imobile-maio/maio-iOS-SDK/wiki/API-Reference#maiofailreason-enum-1)
+   */
   - (void) maioDidFail: (NSString *) zoneId reason: (MaioFailReason) reason {
-    // エラー時に呼ばれる処理
+    NSLog(@"%d", reason);
   }
   ```
-
-  |パラメータ|説明|型|
-  |:--|:--|:--|
-  |zoneId|エラーに関連するゾーンの識別子|NSString|
-  |reason|エラーの理由を示す列挙値|NSInteger|
-
-  |列挙型|エラー内容|Value|
-  |:--|:--|:--|
-  |MaioFailReasonUnknown|不明なエラー|0|
-  |MaioFailReasonAdStockOut|広告在庫切れ|1|
-  |MaioFailReasonNetworkConnection|ネットワーク接続エラー|2|
-  |MaioFailReasonNetworkClient|HTTP status 4xx クライアントエラー|3|
-  |MaioFailReasonNetworkServer|HTTP status 5xx サーバーエラー|4|
-  |MaioFailReasonSdk|SDKエラー|5|
-  |MaioFailReasonDownloadCanceled|クリエイティブダウンロードのキャンセル|6|
-  |MaioFailReasonVideoPlayback|動画再生エラー|7|
 
 ## 4. Q&A
 
