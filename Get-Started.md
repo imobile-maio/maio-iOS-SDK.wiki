@@ -47,6 +47,7 @@
 以下は、「1.XcodeによるSDKの設定」の手順が完了していることを前提とします。
 #### コードの実装例
 
+  - 初期化を行うコードを追加します。
   ```objective-c
   // AppDelegate.m
 
@@ -66,6 +67,7 @@
     }
   ```
 
+  - デリゲートの宣言を行います。
   ```objective-c
   // viewController.h
 
@@ -74,6 +76,7 @@
     @interface ViewController : UIViewController <MaioDelegate>
   ```
 
+  - 再生ボタンの実装と、動画再生後のリワードを付与する処理を宣言します。
   ```objective-c
   // viewController.m
 
