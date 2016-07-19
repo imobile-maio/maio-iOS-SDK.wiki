@@ -55,7 +55,8 @@
     #import <Maio/Maio.h>
 
     ... 略 ...
-    - (BOOL) application: (UIApplication *) application didFinishLaunchingWithOptions: (NSDictionary *) launchOptions {
+    - (BOOL) application: (UIApplication *) application 
+didFinishLaunchingWithOptions: (NSDictionary *) launchOptions {
       ViewController * viewController = (ViewController *) self.window.rootViewController;
 
       // 広告の配信テスト設定を行います。アプリをリリースする際にはコメントアウトしてください。
@@ -92,12 +93,15 @@
       }
     }
 
-    // 広告表示完了時に呼び出すデリゲートを設定します。これによって、SDKからのイベント通知を取得することが可能になります。
+    // 広告表示完了時に呼び出すデリゲートを設定します。
+    // これによって、SDKからのイベント通知を取得することが可能になります。
     // 本メソッドは、ユーザが動画を見終わった直後に呼び出されます。  
     // ”skipped”が”NO”であれば最後まで動画が再生された事を示しますので、  
     // その際にユーザに報酬を付与する事が可能になります。  
-    - (void) maioDidFinishAd: (NSString *) zoneId playtime: (NSInteger) playtime skipped: (BOOL) skipped 
-    rewardParam: (NSString *) rewardParam {
+    - (void) maioDidFinishAd: (NSString *) zoneId 
+                    playtime: (NSInteger) playtime
+                     skipped: (BOOL) skipped 
+                 rewardParam: (NSString *) rewardParam {
 
     }
 
@@ -160,10 +164,13 @@
    * @param zoneId NSString 広告を表示したゾーンの識別子
    * @param playtime NSInteger 動画の再生時間（秒）
    * @param skipped BOOL 動画がスキップされているかどうか。されていたらYES,それ以外ではNO
-   * @param rewardParam NSString ゾーン（広告枠）の広告タイプがリワード型に設定されている場合に、予め管理画面にて設定してある任意の文字列パラメータが渡されます。それ以外の場合はnilが渡されます。
+   * @param rewardParam NSString ゾーン（広告枠）の広告タイプがリワード型に設定されている場合に、
+   *        予め管理画面にて設定してある任意の文字列パラメータが渡されます。それ以外の場合はnilが渡されます。
    */
-  - (void) maioDidFinishAd: (NSString *) zoneId playtime: (NSInteger) playtime skipped: (BOOL) skipped 
-rewardParam: (NSString *) rewardParam {
+  - (void) maioDidFinishAd: (NSString *) zoneId 
+                  playtime: (NSInteger) playtime 
+                   skipped: (BOOL) skipped 
+               rewardParam: (NSString *) rewardParam {
       // 再生終了時に呼ばれる処理
   }
   ```
@@ -200,7 +207,8 @@ rewardParam: (NSString *) rewardParam {
    *  エラーが発生した際に呼び出されます。
    *
    *  @param zoneId NSString エラーに関連するゾーンの識別子
-   *  @param reason MaioFailReason エラーの理由を示す列挙値(https://github.com/imobile-maio/maio-iOS-SDK/wiki/API-Reference#maiofailreason-enum-1)
+   *  @param reason MaioFailReason エラーの理由を示す列挙値
+   * (https://github.com/imobile-maio/maio-iOS-SDK/wiki/API-Reference#maiofailreason-enum-1)
    */
   - (void) maioDidFail: (NSString *) zoneId reason: (MaioFailReason) reason {
     NSLog(@"%d", reason);
