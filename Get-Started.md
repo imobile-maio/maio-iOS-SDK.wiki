@@ -159,13 +159,15 @@ didFinishLaunchingWithOptions: (NSDictionary *) launchOptions {
 
   ```objective-c
  /**
-   * 広告の再生が終了したら呼ばれます。最初の再生終了時にのみ呼ばれ、リプレイ終了時には呼ばれません。
+   * 広告の再生が終了したら呼ばれます。
+   * 最初の再生終了時にのみ呼ばれ、リプレイ終了時には呼ばれません。
    *
    * @param zoneId NSString 広告を表示したゾーンの識別子
    * @param playtime NSInteger 動画の再生時間（秒）
    * @param skipped BOOL 動画がスキップされているかどうか。されていたらYES,それ以外ではNO
    * @param rewardParam NSString ゾーン（広告枠）の広告タイプがリワード型に設定されている場合に、
-   *        予め管理画面にて設定してある任意の文字列パラメータが渡されます。それ以外の場合はnilが渡されます。
+   *        予め管理画面にて設定してある任意の文字列パラメータが渡されます。
+   *        それ以外の場合はnilが渡されます。
    */
   - (void) maioDidFinishAd: (NSString *) zoneId 
                   playtime: (NSInteger) playtime 
