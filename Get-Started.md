@@ -165,7 +165,7 @@ didFinishLaunchingWithOptions: (NSDictionary *) launchOptions {
    * @param zoneId NSString 広告を表示したゾーンの識別子
    * @param playtime NSInteger 動画の再生時間（秒）
    * @param skipped BOOL 動画がスキップされているかどうか。されていたらYES,それ以外ではNO
-   * @param rewardParam NSString ゾーン（広告枠）の広告タイプがリワード型に設定されている場合に、
+   * @param rewardParam NSString ゾーン（広告枠）の広告タイプがリワード型に設定されている場合、
    *        予め管理画面にて設定してある任意の文字列パラメータが渡されます。
    *        それ以外の場合はnilが渡されます。
    */
@@ -210,7 +210,7 @@ didFinishLaunchingWithOptions: (NSDictionary *) launchOptions {
    *
    *  @param zoneId NSString エラーに関連するゾーンの識別子
    *  @param reason MaioFailReason エラーの理由を示す列挙値
-   * (https://github.com/imobile-maio/maio-iOS-SDK/wiki/API-Reference#maiofailreason-enum-1)
+   *  https://github.com/imobile-maio/maio-iOS-SDK/wiki/API-Reference#maiofailreason-enum-1
    */
   - (void) maioDidFail: (NSString *) zoneId reason: (MaioFailReason) reason {
     NSLog(@"%d", reason);
