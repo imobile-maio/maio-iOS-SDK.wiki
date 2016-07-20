@@ -5,7 +5,7 @@
 新規に「Single View Application」を作成した場合を例に説明します。
 
 1. Xcodeを起動し、新規に「Single View Application」を選択し、[Next]をクリックします。  
-![](https://github.com/imobile-maio/maio-iOS-SDK/blob/master/_1.png)
+![](https://github.com/imobile-maio/maio-iOS-SDK/blob/wiki/doc/images/_1.png)
 2. 必須情報とオプション項目を入力します。この例では以下のように入力します。
 <table>
   <tr>
@@ -29,7 +29,7 @@
     <td>Universal</td>
   </tr>
 </table>
-![](https://github.com/imobile-maio/maio-iOS-SDK/blob/master/_2.png)
+![](https://github.com/imobile-maio/maio-iOS-SDK/blob/wiki/doc/images/_2.png)
 
 3. プロジェクトの作成先として任意のフォルダを作成し、[Create]をクリックし、
 プロジェクトを作成します。
@@ -39,9 +39,9 @@
 1. maioSDKのzipファイルを解凍します。
 2. 解凍後のフォルダ内の「Maio.framework」をFinderからXcode上の[Project Navigator]へドラッグ＆ドロップします。
 3. ダイアログが表示されますので、コピーする際は"Destination: Copy items if needed"にチェックを入れ完了します。  
-![](https://github.com/imobile-maio/maio-iOS-SDK/blob/master/_3.png)
+![](https://github.com/imobile-maio/maio-iOS-SDK/blob/wiki/doc/images/_3.png)
 4. ドラッグ＆ドロップした位置に、SDKが追加されます。  
-![](https://github.com/imobile-maio/maio-iOS-SDK/blob/master/_4.png)
+![](https://github.com/imobile-maio/maio-iOS-SDK/blob/wiki/doc/images/_4.png)
 
 ## 2. 広告の表示方法
 以下は、「1.XcodeによるSDKの設定」の手順が完了していることを前提とします。
