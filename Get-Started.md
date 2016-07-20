@@ -1,12 +1,13 @@
 ## 1. XcodeによるSDKの設定
 
-#### 1. Xcodeによるプロジェクトの作成
+#### 1.1 Xcodeによるプロジェクトの作成
 
 新規に「Single View Application」を作成した場合を例に説明します。
 
-1. Xcodeを起動し、新規に「Single View Application」を選択し、[Next]をクリックします。  
-![](https://github.com/imobile-maio/maio-iOS-SDK/blob/wiki/doc/images/_1.png)
-2. 必須情報とオプション項目を入力します。この例では以下のように入力します。
+1.1.1 Xcodeを起動し、新規に「Single View Application」を選択し、[Next]をクリックします。  
+![](https://github.com/imobile-maio/maio-iOS-SDK/blob/wiki/doc/images/_1.png)  
+
+1.1.2 必須情報とオプション項目を入力します。この例では以下のように入力します。
 <table>
   <tr>
     <th>項目</th>
@@ -31,90 +32,94 @@
 </table>
 ![](https://github.com/imobile-maio/maio-iOS-SDK/blob/wiki/doc/images/_2.png)
 
-3. プロジェクトの作成先として任意のフォルダを作成し、[Create]をクリックし、
+1.1.3 プロジェクトの作成先として任意のフォルダを作成し、[Create]をクリックし、
 プロジェクトを作成します。
 
-#### 2. SDKをプロジェクトに追加する
+#### 1.2 SDKをプロジェクトに追加する
 
-1. maioSDKのzipファイルを解凍します。
-2. 解凍後のフォルダ内の「Maio.framework」をFinderからXcode上の[Project Navigator]へドラッグ＆ドロップします。
-3. ダイアログが表示されますので、コピーする際は"Destination: Copy items if needed"にチェックを入れ完了します。  
-![](https://github.com/imobile-maio/maio-iOS-SDK/blob/wiki/doc/images/_3.png)
-4. ドラッグ＆ドロップした位置に、SDKが追加されます。  
+1.2.1 maioSDKのzipファイルを解凍します。  
+
+1.2.2 解凍後のフォルダ内の「Maio.framework」をFinderからXcode上の[Project Navigator]へドラッグ＆ドロップします。  
+
+1.2.3 ダイアログが表示されますので、コピーする際は"Destination: Copy items if needed"にチェックを入れ完了します。  
+
+![](https://github.com/imobile-maio/maio-iOS-SDK/blob/wiki/doc/images/_3.png)  
+
+1.2.4 ドラッグ＆ドロップした位置に、SDKが追加されます。  
+
 ![](https://github.com/imobile-maio/maio-iOS-SDK/blob/wiki/doc/images/_4.png)
 
 ## 2. 広告の表示方法
 以下は、「1.XcodeによるSDKの設定」の手順が完了していることを前提とします。
-#### コードの実装例
+#### 2.1 コードの実装例
 
   - 初期化を行うコードを追加します。
   ```objective-c
   // AppDelegate.m
 
-    // Maio.frameworkをインポート
-    #import <Maio/Maio.h>
+  // Maio.frameworkをインポート
+  #import <Maio/Maio.h>
 
-    ... 略 ...
-    - (BOOL) application: (UIApplication *) application 
-    didFinishLaunchingWithOptions: (NSDictionary *) launchOptions {
-      ViewController *viewController = (ViewController *)self.window.rootViewController;
+  ... 略 ...
+  - (BOOL) application: (UIApplication *) application 
+  didFinishLaunchingWithOptions: (NSDictionary *) launchOptions {
+    ViewController *viewController = (ViewController *)self.window.rootViewController;
 
-      // 広告の配信テスト設定を行います。アプリをリリースする際にはコメントアウトしてください。
-      [Maio setAdTestMode: YES];
+    // 広告の配信テスト設定を行います。アプリをリリースする際にはコメントアウトしてください。
+    [Maio setAdTestMode: YES];
 
-      // maio SDKのセットアップを開始します。
-      // MAIO_MEDIA_ID は、Maio管理画面より割り当てられたメディアIDに差し替えてください。
-      [Maio startWithMediaId: @"MAIO_MEDIA_ID" delegate: viewController];
-    }
+    // maio SDKのセットアップを開始します。
+    // MAIO_MEDIA_ID は、Maio管理画面より割り当てられたメディアIDに差し替えてください。
+    [Maio startWithMediaId: @"MAIO_MEDIA_ID" delegate: viewController];
+  }
   ```
 
   - デリゲートの宣言を行います。
   ```objective-c
   // viewController.h
 
-    // デリゲートの設定を行います。
-    // これによって、SDKからのイベント通知を取得することが可能になります。
-    @interface ViewController : UIViewController <MaioDelegate>
+  // デリゲートの設定を行います。
+  // これによって、SDKからのイベント通知を取得することが可能になります。
+  @interface ViewController : UIViewController <MaioDelegate>
   ```
 
   - 再生ボタンの実装と、動画再生後のリワードを付与する処理を宣言します。
   ```objective-c
   // viewController.m
 
-    @implementation viewController
+  @implementation viewController
 
-    ... 略 ...
+  ... 略 ...
 
-    // ストーリーボード上のこのメソッドに紐付けられたボタンがタップされた際に呼び出されます。
-    - (IBAction) onOpenAd : (id) sender {
-      // canShowプロパティがYESの場合に、動画広告を表示します。
-      if([Maio canShow]) {
-        [Maio show];
-      }
+  // ストーリーボード上のこのメソッドに紐付けられたボタンがタップされた際に呼び出されます。
+  - (IBAction) onOpenAd : (id) sender {
+    // canShowプロパティがYESの場合に、動画広告を表示します。
+    if([Maio canShow]) {
+      [Maio show];
     }
+  }
 
-    // 広告表示完了時に呼び出すデリゲートを設定します。
-    // これによって、SDKからのイベント通知を取得することが可能になります。
-    // 本メソッドは、ユーザが動画を見終わった直後に呼び出されます。  
-    // ”skipped”が”NO”であれば最後まで動画が再生された事を示しますので、  
-    // その際にユーザに報酬を付与する事が可能になります。  
-    - (void) maioDidFinishAd: (NSString *) zoneId 
-                    playtime: (NSInteger) playtime
-                     skipped: (BOOL) skipped 
-                 rewardParam: (NSString *) rewardParam {
+  // 広告表示完了時に呼び出すデリゲートを設定します。
+  // これによって、SDKからのイベント通知を取得することが可能になります。
+  // 本メソッドは、ユーザが動画を見終わった直後に呼び出されます。  
+  // ”skipped”が”NO”であれば最後まで動画が再生された事を示しますので、  
+  // その際にユーザに報酬を付与する事が可能になります。  
+  - (void) maioDidFinishAd: (NSString *) zoneId 
+                  playtime: (NSInteger) playtime
+                   skipped: (BOOL) skipped 
+               rewardParam: (NSString *) rewardParam {
 
-    }
+  }
 
-    ... 略 ...
+  ... 略 ...
 
-    @end
-
+  @end
   ```
 
 ## 3. デリゲートで各種イベントを受け取る
 
 アプリにデリゲートを設定することで、SDKからのイベント通知を取得することが可能になります。  
-デリゲートの設定方法に関しては、「2. コードの実装例」をご参照ください。
+デリゲートの設定方法に関しては、「2.1 コードの実装例」をご参照ください。
 
 - 広告表示準備完了時に呼ばれるメソッド
 
