@@ -1,10 +1,10 @@
-## 1. XcodeによるSDKの設定
+## 1. Xcode による SDK の設定
 
-#### 1.1 Xcodeによるプロジェクトの作成
+#### 1.1 Xcode によるプロジェクトの作成
 
 新規に「Single View Application」を作成した場合を例に説明します。
 
-1.1.1 Xcodeを起動し、新規に「Single View Application」を選択し、[Next]をクリックします。  
+1.1.1 Xcode を起動し、新規に「Single View Application」を選択し、[Next]をクリックします。  
 ![](https://github.com/imobile-maio/maio-iOS-SDK/blob/wiki/doc/images/_1.png)  
 
 1.1.2 必須情報とオプション項目を入力します。この例では以下のように入力します。
@@ -35,22 +35,22 @@
 1.1.3 プロジェクトの作成先として任意のフォルダを作成し、[Create]をクリックし、
 プロジェクトを作成します。
 
-#### 1.2 SDKをプロジェクトに追加する
+#### 1.2 SDK をプロジェクトに追加する
 
-1.2.1 maioSDKのzipファイルを解凍します。  
+1.2.1 maioSDK の zip ファイルを解凍します。  
 
-1.2.2 解凍後のフォルダ内の「Maio.framework」をFinderからXcode上の[Project Navigator]へドラッグ＆ドロップします。  
+1.2.2 解凍後のフォルダ内の「Maio.framework」を Finder から Xcode 上の[Project Navigator]へドラッグ＆ドロップします。  
 
 1.2.3 ダイアログが表示されますので、コピーする際は"Destination: Copy items if needed"にチェックを入れ完了します。  
 
 ![](https://github.com/imobile-maio/maio-iOS-SDK/blob/wiki/doc/images/_3.png)  
 
-1.2.4 ドラッグ＆ドロップした位置に、SDKが追加されます。  
+1.2.4 ドラッグ＆ドロップした位置に、 SDK が追加されます。  
 
 ![](https://github.com/imobile-maio/maio-iOS-SDK/blob/wiki/doc/images/_4.png)
 
 ## 2. 広告の表示方法
-以下は、「1.XcodeによるSDKの設定」の手順が完了していることを前提とします。
+以下は、「1. Xcode による SDK の設定」の手順が完了していることを前提とします。
 #### 2.1 コードの実装例
 
   - 初期化を行うコードを追加します。
@@ -118,7 +118,7 @@
 
 ## 3. デリゲートで各種イベントを受け取る
 
-アプリにデリゲートを設定することで、SDKからのイベント通知を取得することが可能になります。  
+アプリにデリゲートを設定することで、 SDK からのイベント通知を取得することが可能になります。  
 デリゲートの設定方法に関しては、「2.1 コードの実装例」をご参照ください。
 
 - 広告表示準備完了時に呼ばれるメソッド
