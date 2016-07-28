@@ -10,7 +10,7 @@
 
 ### 広告が表示されません
 SDK のセットアップから広告の配信準備が完了するまで、少々時間が必要です。  
-しばらく経過しても広告が再生できない場合には、原因を特定するために [エラーコード](https://github.com/imobile-maio/maio-iOS-SDK/wiki/API-Reference#--maiodidfailreason) をご参照ください。
+しばらく経過しても広告が再生できない場合には、原因を特定するために [エラーコード](https://github.com/imobile-maio/maio-iOS-SDK/wiki/API-Reference#maiofailreason-enum-1) をご参照ください。
 
 ### zoneID について
 zoneID は、広告が表示される枠（ゾーン）の識別子です。  
