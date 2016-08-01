@@ -353,7 +353,7 @@ v1.0.1 以降
 ***
 #### - maioDidFail:reason:
 SDK 内でエラーを検知した際に呼ばれます。  
-発生タイミングは不定ですので、ログ出力やエラー計測以外の具体的な処理（ビジネスロジック等）を**行わないで**下さい。
+発生タイミングは不定ですので、ログ出力やエラー計測以外の**具体的な処理（ビジネスロジック等）を行わないで**下さい。
 ##### Declaration
 ```objc
 - (void)maioDidFail:(NSString *)zoneId reason:(MaioFailReason)reason
