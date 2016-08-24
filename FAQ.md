@@ -45,11 +45,11 @@ iOS6.0 から対応しております。
 
 - 再生可能な広告の有無を受動的にチェックするメソッド
 
-[maioDidChangeCanShow:newValue:](https://github.com/makeanimpressionon/maio-iOS-SDK/wiki/API-Reference#--maiodidchangecanshownewvalue)
+  [maioDidChangeCanShow:newValue:](https://github.com/makeanimpressionon/maio-iOS-SDK/wiki/API-Reference#--maiodidchangecanshownewvalue)
 
 - 再生可能な広告の有無を能動的にチェックするメソッド
 
-[canShow](https://github.com/makeanimpressionon/maio-iOS-SDK/wiki/API-Reference#-canshow)
+  [canShow](https://github.com/makeanimpressionon/maio-iOS-SDK/wiki/API-Reference#-canshow)
 
 どちらをご使用いただいても問題ございませんので、アプリ側のシナリオに適したメソッドを選択くださいませ。
 
