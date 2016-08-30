@@ -16,7 +16,7 @@ zoneID は、広告が表示される枠（ゾーン）の識別子です。
 現状、１アプリにつき１つの zoneID を付与しております。
 
 ## デリゲートメソッドを実装したのに呼ばれません
-MaioDelegate の設定が完了していない可能性がございます。  
+[MaioDelegate](https://github.com/imobile-maio/maio-iOS-SDK/wiki/API-Reference#maiodelegate-protocol-1) の設定が完了していない可能性がございます。  
 [2. 広告の表示方法](https://github.com/imobile-maio/maio-iOS-SDK/wiki/Get-Started#2-%E5%BA%83%E5%91%8A%E3%81%AE%E8%A1%A8%E7%A4%BA%E6%96%B9%E6%B3%95) の記載の通りデリゲートが設定されているかご確認ください。
 
 ## 新規 mediaID ( zoneID ) 発行の方法
