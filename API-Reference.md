@@ -51,7 +51,7 @@ v1.0.7 以降
 
 ***
 #### + startWithMediaId:delegate:
-SDK のセットアップを開始します。
+SDK の初期化を開始します。
 ##### Declaration
 ```objc
 + (void)startWithMediaId:(NSString *)mediaId delegate:(id<MaioDelegate>)delegate
@@ -70,7 +70,7 @@ SDK のセットアップを開始します。
     // 広告の配信テスト設定を行います。
     [Maio setAdTestMode:YES];
     
-    // SDK のセットアップを開始します。
+    // SDK の初期化を開始します。
     [Maio startWithMediaId:MAIO_MEDIA_ID delegate:nil];
     
     return YES;
@@ -96,7 +96,7 @@ SDK のセットアップを開始します。
     // 広告の配信テスト設定を行います。
     [Maio setAdTestMode:YES];
     
-    // SDK のセットアップを開始します。
+    // SDK の初期化を開始します。
     [Maio startWithMediaId:MAIO_MEDIA_ID delegate:nil];
     
     return YES;
@@ -197,7 +197,7 @@ maio SDK からの通知を受け取るデリゲートをセットします。
 ***
 #### + startWithNonDefaultMediaId:delegate:
 **上級者向けメソッド**  
-既定でない maio MediaId を使用して SDK のセットアップを開始します。  
+既定でない maio MediaId を使用して SDK の初期化を開始します。  
 主にサードパーティライブラリによって組み込まれる際に使用されます。
 ##### Version
 v1.1.0 以降
