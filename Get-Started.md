@@ -68,7 +68,7 @@
     // 広告の配信テスト設定を行います。アプリをリリースする際にはコメントアウトしてください。
     [Maio setAdTestMode: YES];
 
-    // maio SDKのセットアップを開始します。
+    // maio SDKの初期化を開始します。
     // MAIO_MEDIA_ID は、Maio管理画面より割り当てられたメディアIDに差し替えてください。
     [Maio startWithMediaId: @"MAIO_MEDIA_ID" delegate: viewController];
   }
