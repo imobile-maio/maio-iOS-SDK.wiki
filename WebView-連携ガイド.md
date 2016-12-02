@@ -1,6 +1,6 @@
 ## maio SDK をインポート
 
-## maio SDK をセットアップ
+## maio SDK を初期化
 ```objc
 //  AppDelegate.m
 #import <Maio/Maio.h>
@@ -14,7 +14,7 @@ NSString * const MAIO_MEDIA_ID = @"DemoPublisherMedia";
     // 広告の配信テスト設定を行います。アプリをリリースする際にはコメントアウトして下さい。
     [Maio setAdTestMode:YES];
     
-    // SDK のセットアップを開始します。
+    // SDK の初期化を開始します。
     [Maio startWithMediaId:MAIO_MEDIA_ID delegate:nil];
     
     return YES;
