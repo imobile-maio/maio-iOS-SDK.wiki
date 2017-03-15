@@ -7,6 +7,7 @@
 <dt>フリークエンシー／リーセンシーによる制限</dt>
 <dd>アプリのユーザーが広告に接触する頻度や間隔（時間）を制限する為の再生キャップです。</dd>
 </dl>
+
 ## 広告が表示されません
 SDK の初期化から広告の配信準備が完了するまで、少々時間が必要です([参考](#sdk-%E3%81%AE%E5%88%9D%E6%9C%9F%E5%8C%96%E5%AE%8C%E4%BA%86%E3%81%BE%E3%81%A7%E3%81%AB%E3%81%8B%E3%81%8B%E3%82%8B%E6%99%82%E9%96%93%E3%81%AF%E3%81%A9%E3%81%AE%E7%A8%8B%E5%BA%A6%E3%81%A7%E3%81%97%E3%82%87%E3%81%86%E3%81%8B))。  
 しばらく経過しても広告が再生できない場合には、原因を特定するために [エラーコード](https://github.com/imobile-maio/maio-iOS-SDK/wiki/API-Reference#maiofailreason-enum-1) をご参照ください。
@@ -43,7 +44,6 @@ iOS 6.0 から対応しております。
 以下のメソッドでご確認いただけます。
 
 - [maioDidChangeCanShow:newValue:](https://github.com/makeanimpressionon/maio-iOS-SDK/wiki/API-Reference#--maiodidchangecanshownewvalue) 再生可能な広告の有無を受動的にチェックするイベント。
-
 - [canShow](https://github.com/makeanimpressionon/maio-iOS-SDK/wiki/API-Reference#-canshow) 再生可能な広告の有無を能動的にチェックするメソッド。
 
 どちらをご使用いただいても問題ありませんので、アプリ側のシナリオに適したメソッドを選択ください。
