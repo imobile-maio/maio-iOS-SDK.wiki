@@ -30,6 +30,7 @@
     <td>Universal</td>
   </tr>
 </table>
+
 ![](https://github.com/imobile-maio/maio-iOS-SDK/blob/wiki/doc/images/_2.png)
 
 1.1.3 プロジェクトの作成先として任意のフォルダを作成し、[Create]をクリックし、
