@@ -96,7 +96,7 @@ Returns SDK test mode setting.
     // Sets SDK to test mode
     [Maio setAdTestMode:YES];
     
-    // SDK inititialize
+    // SDK initialize
     [Maio startWithMediaId:MAIO_MEDIA_ID delegate:nil];
     
     return YES;
