@@ -203,7 +203,7 @@ Reference [2.1 Code implementation example] for how to setup delegates.
   *
   *  @param zoneId NSString ZoneId that caused error
   *  @param reason MaioFailReason Reason for error
-  *  https://github.com/imobile-maio/maio-iOS-SDK/wiki/API-Reference#maiofailreason-enum-1
+  *  https://github.com/imobile-maio/maio-iOS-SDK/wiki/API-Reference-(EN)#maiofailreason-enum-1
   */
 - (void) maioDidFail: (NSString *) zoneId reason: (MaioFailReason) reason {
     NSLog(@"%d", reason);
