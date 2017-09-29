@@ -227,7 +227,7 @@ v1.0.1+
 ##### Parameters
 * *vc*
 
-  広告表示時に遷移元となる UIViewController インスタンス
+  UIViewController instance
 
 
 ***
@@ -246,7 +246,7 @@ v1.0.1+
   ZoneId of the zone you want to display a video ad for.
 * *vc*
 
-  広告表示時に遷移元となる UIViewController インスタンス
+  UIViewController instance
 
 
 ## MaioDelegate Protocol
