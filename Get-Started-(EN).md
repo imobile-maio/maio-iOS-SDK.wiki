@@ -30,6 +30,7 @@ This example will be based on creating a Single View Application.
     <td>Universal</td>
   </tr>
 </table>
+
 ![](https://github.com/imobile-maio/maio-iOS-SDK/blob/wiki/doc/images/_2.png)
 
 
