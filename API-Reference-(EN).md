@@ -381,7 +381,7 @@ maio SDK error types
   HTTP status 4xx client error
 * *MaioFailReasonNetworkServer*
 
-  HTTP status 5xx server erri
+  HTTP status 5xx server error
 * *MaioFailReasonSdk*
 
   SDK Error
