@@ -13,8 +13,7 @@ SDK の初期化から広告の配信準備が完了するまで、少々時間�
 しばらく経過しても広告が再生できない場合には、原因を特定するために [エラーコード](https://github.com/imobile-maio/maio-iOS-SDK/wiki/API-Reference#maiofailreason-enum-1) をご参照ください。
 
 ## zoneID とは
-zoneID は、広告が表示される枠（ゾーン）の識別子です。  
-現状、１アプリにつき１つの zoneID を付与しております。
+zoneID は、広告が表示される枠（ゾーン）の識別子です。 
 
 ## デリゲートメソッドを実装したのに呼ばれません
 [MaioDelegate](https://github.com/imobile-maio/maio-iOS-SDK/wiki/API-Reference#maiodelegate-protocol-1) の設定が完了していない可能性がございます。  
