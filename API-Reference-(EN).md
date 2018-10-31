@@ -276,10 +276,10 @@ Called when SDK status change from Can Show video to Cannot Show Video event.
 - (void)maioDidChangeCanShow:(NSString *)zoneId newValue:(BOOL)newValue {
     // Toggle buttons validy property depending on whether ads are available or not.
     if ([ZONE_ID isEqualToString:zoneId]) {
-        self.startButton.enabled = canShow;
+        self.startButton.enabled = newValue;
     }
     else if ([ZONE_ID_2 isEqualToString:zoneId]) {
-        self.start2Button.enabled = canShow;
+        self.start2Button.enabled = newValue;
     }
 }
 ```
