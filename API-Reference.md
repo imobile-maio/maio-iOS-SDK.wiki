@@ -276,10 +276,10 @@ v1.0.1 以降
 - (void)maioDidChangeCanShow:(NSString *)zoneId newValue:(BOOL)newValue {
     // 広告が表示可能ならトリガーを有効化
     if ([ZONE_ID isEqualToString:zoneId]) {
-        self.startButton.enabled = canShow;
+        self.startButton.enabled = newValue;
     }
     else if ([ZONE_ID_2 isEqualToString:zoneId]) {
-        self.start2Button.enabled = canShow;
+        self.start2Button.enabled = newValue;
     }
 }
 ```
