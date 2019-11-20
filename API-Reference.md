@@ -5,8 +5,8 @@
 [+ setDelegate:](#-setdelegate)  
 [+ canShow](#-canshow)  
 [+ canShowAtZoneId:](#-canshowatzoneid)  
-[+ show](#-show)  
-[+ showAtZoneId:](#-showatzoneid)  
+[+ show DEPRECATED](#-show-deprecated)  
+[+ showAtZoneId: DEPRECATED](#-showatzoneid-deprecated)  
 Advanced  
 [+ startWithNonDefaultMediaId:delegate:](#-startwithnondefaultmediaiddelegate)  
 [+ showWithViewController:](#-showwithviewcontroller)  
@@ -31,8 +31,8 @@ Advanced
 [delegate](#delegate)  
 [- canShow](#--canshow)  
 [- canShowAtZoneId:](#--canshowatzoneid)  
-[- show](#--show)  
-[- showAtZoneId:](#--showatzoneid)  
+[- show DEPRECATED](#--show-deprecated)  
+[- showAtZoneId: DEPRECATED](#--showatzoneid-deprecated)  
 [- showWithViewController:](#--showwithviewcontroller)  
 [- showAtZoneId:vc:](#--showatzoneidvc)
 
@@ -156,8 +156,9 @@ maio SDK からの通知を受け取るデリゲートをセットします。
 ```
 
 ***
-#### + show
-既定のゾーンの広告を表示します。
+#### + show DEPRECATED
+既定のゾーンの広告を表示します。  
+※v1.5.0からは非推奨です。[`showWithViewController:`](#-showwithviewcontroller)を使用してください。
 ##### Declaration
 ```objc
 + (void)show
@@ -173,8 +174,9 @@ maio SDK からの通知を受け取るデリゲートをセットします。
 ```
 
 ***
-#### + showAtZoneId:
-指定したゾーンの広告を表示します。
+#### + showAtZoneId DEPRECATED
+指定したゾーンの広告を表示します。  
+※v1.5.0からは非推奨です。[`showAtZoneId:vc:`](#-showatzoneidvc)を使用してください。
 ##### Declaration
 ```objc
 + (void)showAtZoneId:(NSString *)zoneId
@@ -440,14 +442,18 @@ maio SDK からの通知を受け取るデリゲートを取得または設定�
 ```
 
 ***
-#### - show
+#### - show DEPRECATED
+※v1.5.0からは非推奨です。[`showWithViewController:`](#--showwithviewcontroller)を使用してください。
+
 ##### Declaration
 ```objc
 - (void)show
 ```
 
 ***
-#### - showAtZoneId
+#### - showAtZoneId DEPRECATED
+※v1.5.0からは非推奨です。[`showAtZoneId:vc:`](#--showatzoneidvc-deprecated)を使用してください。
+
 ##### Declaration
 ```objc
 - (void)showAtZoneId:(NSString *)zoneId
