@@ -5,8 +5,8 @@
 [+ setDelegate:](#-setdelegate)  
 [+ canShow](#-canshow)  
 [+ canShowAtZoneId:](#-canshowatzoneid)  
-[+ show](#-show)  
-[+ showAtZoneId:](#-showatzoneid)  
+[+ show DEPRECATED](#-show-deprecated)  
+[+ showAtZoneId: DEPRECATED](#-showatzoneid-deprecated)  
 Advanced  
 [+ startWithNonDefaultMediaId:delegate:](#-startwithnondefaultmediaiddelegate)  
 [+ showWithViewController:](#-showwithviewcontroller)  
@@ -31,8 +31,8 @@ Advanced
 [delegate](#delegate)  
 [- canShow](#--canshow)  
 [- canShowAtZoneId:](#--canshowatzoneid)  
-[- show](#--show)  
-[- showAtZoneId:](#--showatzoneid)  
+[- show DEPRECATED](#--show-deprecated)  
+[- showAtZoneId: DEPRECATED](#--showatzoneid-deprecated)  
 [- showWithViewController:](#--showwithviewcontroller)  
 [- showAtZoneId:vc:](#--showatzoneidvc)
 
@@ -128,7 +128,7 @@ Default zone is ready to show a video ad `YES` is returned, else `NO` is returne
 - (IBAction)onOpenAd:(id)sender {
     // Display video ad
     if ([Maio canShow]) {
-        [Maio show];
+        [Maio showWithViewController:self];
     }
 }
 ```
@@ -150,31 +150,24 @@ Specified zone is ready to show a video ad `YES` is returned, else `NO` is retur
 - (IBAction)onOpenAd:(id)sender {
     // Display video ad
     if ([Maio canShowAtZoneId:ZONE_ID]) {
-        [Maio showAtZoneId:ZONE_ID];
+        [Maio showAtZoneId:MAIO_ZONE_ID vc:self];
     }
 }
 ```
 
 ***
-#### + show
-Display video ad for default zone.
+#### + show DEPRECATED
+Display video ad for default zone.  
+*Deprecated from v1.5.0. Use [`showWithViewController:`](#-showwithviewcontroller).
 ##### Declaration
 ```objc
 + (void)show
 ```
-##### Example
-```objc
-- (IBAction)onOpenAd:(id)sender {
-    // Display video ad
-    if ([Maio canShow]) {
-        [Maio show];
-    }
-}
-```
 
 ***
-#### + showAtZoneId:
-Display video ad for specified zone.
+#### + showAtZoneId DEPRECATED
+Display video ad for specified zone.  
+*Deprecated from v1.5.0. Use [`showAtZoneId:vc:`](#-showatzoneidvc).
 ##### Declaration
 ```objc
 + (void)showAtZoneId:(NSString *)zoneId
@@ -183,16 +176,6 @@ Display video ad for specified zone.
 * *zoneId*
 
   ZoneId of the zone you want to display a video ad for.
-
-##### Example
-```objc
-- (IBAction)onOpenAd:(id)sender {
-    // Display video ad
-    if ([Maio canShowAtZoneId:ZONE_ID]) {
-        [Maio showAtZoneId:ZONE_ID];
-    }
-}
-```
 
 ***
 #### + startWithNonDefaultMediaId:delegate:
@@ -229,6 +212,15 @@ v1.0.1+
 
   UIViewController instance
 
+##### Example
+```objc
+- (IBAction)onOpenAd:(id)sender {
+    // Display video ad
+    if ([Maio canShow]) {
+        [Maio showWithViewController:self];
+    }
+}
+```
 
 ***
 #### + showAtZoneId:vc:
@@ -248,6 +240,15 @@ v1.0.1+
 
   UIViewController instance
 
+##### Example
+```objc
+- (IBAction)onOpenAd:(id)sender {
+    // Display video ad
+    if ([Maio canShowAtZoneId:ZONE_ID]) {
+        [Maio showAtZoneId:MAIO_ZONE_ID vc:self];
+    }
+}
+```
 
 ## MaioDelegate Protocol
 
@@ -439,14 +440,18 @@ Returns maio SDK delegate
 ```
 
 ***
-#### - show
+#### - show DEPRECATED
+*Deprecated from v1.5.0. Use [`showWithViewController:`](#--showwithviewcontroller).
+
 ##### Declaration
 ```objc
 - (void)show
 ```
 
 ***
-#### - showAtZoneId
+#### - showAtZoneId DEPRECATED
+*Deprecated from v1.5.0. Use [`showAtZoneId:vc:`](#--showatzoneidvc).
+
 ##### Declaration
 ```objc
 - (void)showAtZoneId:(NSString *)zoneId
