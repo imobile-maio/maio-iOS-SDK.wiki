@@ -71,14 +71,14 @@ NSString * const MAIO_ZONE_ID2 = @"DemoPublisherZone3";
 - (IBAction) startButton : (id) sender {
     // canShowプロパティがYESの場合に、動画広告を表示します
     if([self.maioInstance canShowAtZoneId:MAIO_ZONE_ID]) {
-        [self.maioInstance showAtZoneId:MAIO_ZONE_ID];
+        [self.maioInstance showAtZoneId:MAIO_ZONE_ID vc:self];
     }
 }
 
 - (IBAction) start2Button : (id) sender {
     // canShowプロパティがYESの場合に、動画広告を表示します
     if([self.maioInstance2 canShowAtZoneId:MAIO_ZONE_ID2]) {
-        [self.maioInstance2 showAtZoneId:MAIO_ZONE_ID2];
+        [self.maioInstance2 showAtZoneId:MAIO_ZONE_ID2 vc:self];
     }
 }
 
