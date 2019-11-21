@@ -112,7 +112,7 @@ NSString * const ADMOB_AD_UNIT_ID = @"ca-app-pub-3940256099942544/1712485313";
 - (IBAction) startmaioButton : (id) sender {
     // canShowAtZoneId プロパティがYESの場合に、動画広告を表示します
     if([self.maioInstance canShowAtZoneId:MAIO_ZONE_ID]) {
-        [self.maioInstance showAtZoneId:MAIO_ZONE_ID];
+        [self.maioInstance showAtZoneId:MAIO_ZONE_ID vc:self];
     }
 }
 
