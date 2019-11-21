@@ -100,7 +100,7 @@ maioで必要なフレームワークはXcodeのビルド設定で自動でリ�
 - (IBAction) onOpenAd : (id) sender {
     // canShowプロパティがYESの場合に、動画広告を表示します。
     if([Maio canShow]) {
-        [Maio show];
+        [Maio showWithViewController:self];
     }
 }
 
