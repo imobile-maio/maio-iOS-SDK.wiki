@@ -92,7 +92,7 @@ The below is based on the premise that you have completed [1. Xcode SDK Settings
 - (IBAction) onOpenAd : (id) sender {
     // If canShow equals YES a video ad will be displayed.
     if([Maio canShow]) {
-        [Maio show];
+        [Maio showWithViewController:self];
     }
 }
 
