@@ -128,7 +128,7 @@ maio SDK からの通知を受け取るデリゲートをセットします。
 - (IBAction)onOpenAd:(id)sender {
     // 動画広告を表示
     if ([Maio canShow]) {
-        [Maio show];
+        [Maio showWithViewController:self];
     }
 }
 ```
@@ -150,7 +150,7 @@ maio SDK からの通知を受け取るデリゲートをセットします。
 - (IBAction)onOpenAd:(id)sender {
     // 動画広告を表示
     if ([Maio canShowAtZoneId:ZONE_ID]) {
-        [Maio showAtZoneId:ZONE_ID];
+        [Maio showAtZoneId:MAIO_ZONE_ID vc:self];
     }
 }
 ```
@@ -162,15 +162,6 @@ maio SDK からの通知を受け取るデリゲートをセットします。
 ##### Declaration
 ```objc
 + (void)show
-```
-##### Example
-```objc
-- (IBAction)onOpenAd:(id)sender {
-    // 動画広告を表示
-    if ([Maio canShow]) {
-        [Maio show];
-    }
-}
 ```
 
 ***
@@ -185,16 +176,6 @@ maio SDK からの通知を受け取るデリゲートをセットします。
 * *zoneId*
 
   広告を表示したいゾーンの識別子
-
-##### Example
-```objc
-- (IBAction)onOpenAd:(id)sender {
-    // 動画広告を表示
-    if ([Maio canShowAtZoneId:ZONE_ID]) {
-        [Maio showAtZoneId:ZONE_ID];
-    }
-}
-```
 
 ***
 #### + startWithNonDefaultMediaId:delegate:
@@ -231,6 +212,15 @@ v1.0.1 以降
 
   広告表示時に遷移元となる UIViewController インスタンス
 
+##### Example
+```objc
+- (IBAction)onOpenAd:(id)sender {
+    // 動画広告を表示
+    if ([Maio canShow]) {
+        [Maio showWithViewController:self];
+    }
+}
+```
 
 ***
 #### + showAtZoneId:vc:
@@ -250,6 +240,15 @@ v1.0.1 以降
 
   広告表示時に遷移元となる UIViewController インスタンス
 
+##### Example
+```objc
+- (IBAction)onOpenAd:(id)sender {
+    // 動画広告を表示
+    if ([Maio canShowAtZoneId:ZONE_ID]) {
+        [Maio showAtZoneId:MAIO_ZONE_ID vc:self];
+    }
+}
+```
 
 ## MaioDelegate Protocol
 
@@ -452,7 +451,7 @@ maio SDK からの通知を受け取るデリゲートを取得または設定�
 
 ***
 #### - showAtZoneId DEPRECATED
-※v1.5.0からは非推奨です。[`showAtZoneId:vc:`](#--showatzoneidvc-deprecated)を使用してください。
+※v1.5.0からは非推奨です。[`showAtZoneId:vc:`](#--showatzoneidvc)を使用してください。
 
 ##### Declaration
 ```objc
